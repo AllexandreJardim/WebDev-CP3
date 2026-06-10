@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Compras</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="tela-login" class="container">
+        <h2>Login</h2>
+        <form id="form-login" onsubmit="event.preventDefault(); processarLogin();">
+            <div class="campo-grupo">
+                <label for="usuario">Usuário:</label>
+                <input type="text" id="usuario" placeholder="Digite o usuário">
+            </div>
+            <div class="campo-grupo">
+                <label for="senha">Senha:</label>
+                <input type="password" id="senha" placeholder="Digite a senha">
+            </div>
+            <button type="submit" class="btn-primary">Entrar</button>
+        </form>
+        <p id="erro-login" class="mensagem-erro"></p>
+    </div>
+
+    <div id="tela-crud" class="container oculto">
+        <header class="crud-header">
+            <h2>Minha Lista de Compras</h2>
+            <button onclick="fazerLogout()" class="btn-logout">Sair</button>
+        </header>
+
+        <section class="cadastro-section">
+            <div class="campo-grupo">
+                <input type="text" id="item-compra" placeholder="Nome do item (ex: Arroz, Leite)">
+            </div>
+            <div class="botoes-cadastro">
+                <button onclick="adicionarNoInicio()" class="btn-success">Adicionar no Início</button>
+                <button onclick="adicionarNoFinal()" class="btn-primary">Adicionar no Final</button>
+            </div>
+            <p id="erro-crud" class="mensagem-erro"></p>
+        </section>
+
+        <section class="lista-section">
+            <h3>Itens na Lista</h3>
+            <ul id="lista-compras">
+                </ul>
+        </section>
+    </div>
+
+    <script src="style.js"></script>
+</body>
+</html>
